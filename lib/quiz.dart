@@ -1,0 +1,137 @@
+// import 'package:flutter/material.dart';
+// import '../data/question.dart';
+// import '../question_screen.dart';
+// import '../results_screen.dart';
+// import '../start_screen.dart';
+
+// class Quiz extends StatefulWidget {
+//   const Quiz({super.key});
+
+//   @override
+//   State<Quiz> createState() => _QuizState();
+// }
+
+// class _QuizState extends State<Quiz> {
+
+//   List<String> selectedAnswers =[];
+//   var activeScreen = 'start-screen';
+
+//   void switchScreen(){
+//     setState(() {
+//       activeScreen = 'questions-screen';
+//     });
+//   }
+
+//   void choosenAnswer(String answer) {
+//     selectedAnswers.add(answer);
+//   }
+
+//    @override
+
+//   Widget build(BuildContext context) {
+//     Widget screenWidget = StartScreen(switchScreen);
+
+//     if (selectedAnswers.length == questions.length) {
+//     setState(() {
+//       selectedAnswers = [];
+//       activeScreen = 'results-screen';
+//     });
+//   }
+     
+//      if (activeScreen == 'question-screen') {
+//       screenWidget = QuestionsScreen(
+//         onSelectAnswer : choosenAnswer,
+//       );
+//     }
+
+//     if (activeScreen== 'results-screen') {
+//       screenWidget = const ResultsScreen();
+//     }
+//    return MaterialApp(
+//       home: Scaffold(
+//         body: Container(
+//           decoration: const BoxDecoration(
+//             gradient: LinearGradient(colors: [
+//               Color.fromARGB(255, 78, 13, 151),
+//               Color.fromARGB(255, 107, 15, 168),
+//             ],
+//             begin: Alignment.topLeft,
+//             end: Alignment.bottomRight,
+//             ),
+//           ),
+//           child: screenWidget,
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+import 'package:flutter/material.dart';
+import '../data/question.dart';
+import '../question_screen.dart';
+import '../results_screen.dart';
+import '../start_screen.dart';
+
+class Quiz extends StatefulWidget {
+  const Quiz({super.key});
+
+  @override
+  State<Quiz> createState() {
+    return _QuizState();
+  }
+}
+
+class _QuizState extends State<Quiz> {
+  List<String> selectedAnswers = [];
+  var activeScreen = 'start-screen';
+ 
+  void switchScreen() {
+    setState(() {
+      selectedAnswers = [];
+      activeScreen = 'question-screen'; //active string var
+    });
+  }
+
+  void choosenAnswer(String answer) {
+    selectedAnswers.add(answer);
+    if (selectedAnswers.length == questions.length) {
+      setState(() {
+        activeScreen = 'results-screen';
+      });
+   
+    }
+
+  }
+
+  @override
+  Widget build(context) {
+    Widget screenWidget = StartScreen(switchScreen);
+
+    if (activeScreen == 'question-screen') {
+      screenWidget = QuestionsScreen(
+        onselectAnswer: choosenAnswer,
+      );
+    }
+    if (activeScreen == 'results-screen') {
+      screenWidget =  ResultsScreen(chosenAnswers: selectedAnswers, onRestart:switchScreen ,);
+    }
+
+    return MaterialApp(
+      home: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Color.fromARGB(255, 78, 13, 151),
+                Color.fromARGB(255, 107, 15, 168),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: screenWidget,
+        ),
+      ),
+    );
+  }
+}
